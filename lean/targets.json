@@ -24,6 +24,30 @@
           "value": "此问考察每个单位元的增广都须落在 $U$ 中时，系数域中的求和项数能否原样用于群代数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target covers the trivial group, nonabelian groups, modular characteristic, two summands, repeated summands, and sums equal to zero.",
+        "correspondence": {
+          "conclusion": "Every element of the original group algebra F[G] is a sum of exactly n genuine units whose individual augmentations lie in U.",
+          "correspondence": "The target uses Fin n on both sides, the lift of the constant-one map for augmentation, and comap along Units.map for the subgroup.",
+          "definitions": "The exact n-sum property permits repetition. The augmentation sends each basis element to one and the inverse image of U is taken inside the group of units.",
+          "hypotheses": "The field is finite with more than two elements, the group is finite, U is a subgroup containing minus one, n is at least two, and the field has the exact n-sum property.",
+          "reviewer": "site-review-RBpFyAQPuvdVUmWjFKqiLwVaG_5XzM__-MVTnostKY4",
+          "scope": "Question 3.5 concerns arbitrary finite groups. Remark 3.6 gives an enlarged count, and results 3.7 through 3.13 give special cases and reductions.",
+          "source_statement": "arXiv:2607.00404v1, section 3.2, Question 3.5 on page 13, with Definition 3.1 and the subgroup convention on page 10."
+        },
+        "dependencies": "The target imports Mathlib and defines the problem-specific notions directly. The separately cited theorem is fixed at TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The target uses finite fields, finite groups, the native group algebra, natural numbers at least two and subgroups of multiplicative units.",
+        "evidence": {
+          "audit_sha256": "a076cfcae893be36420bdeb9d676bbbe61c85697fb5994ff90cdbce021b4a9ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "274ca7d6e3a8f9372fe23477fe3aa1b9ddcdc29d6b8fdd322a57229f548ce8bc"
+        },
+        "nonvacuity": "Over the field of order three the full unit group has the two-sum property via 1 + (-1), (-1) + (-1), and 1 + 1. The trivial group is permitted.",
+        "preparer": "site-publication-e60625ca63ba1a63d922812d15298288e992fbe7",
+        "reviewer": "site-review-RBpFyAQPuvdVUmWjFKqiLwVaG_5XzM__-MVTnostKY4",
+        "source_sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443",
+        "target_digest": "08c0eca8a3a59b60f75f5a23ddc36b09d4d559cfdbab3e188101c2dada495151"
+      },
       "source": {
         "authors": [
           "Ján Mináč",
@@ -36,7 +60,7 @@
         "revision": "e60625ca63ba1a63d922812d15298288e992fbe7",
         "sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08c0eca8a3a59b60f75f5a23ddc36b09d4d559cfdbab3e188101c2dada495151"
     }
   }
