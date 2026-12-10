@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071306-90E7-MinacNguyenTanQuestion35GroupAlgebraUnitSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be a finite field with $|F|>2$, let $G$ be a finite group, and let $U\\le F^\\times$ be a subgroup containing $-1$. Fix an integer $n\\ge 2$. Write $\\varepsilon_G\\colon F[G]\\to F$ for the augmentation, given by $\\varepsilon_G(\\sum_{g\\in G}a_g g)=\\sum_{g\\in G}a_g$, and put\n\n$$U_{\\varepsilon_G}=\\{u\\in F[G]^\\times\\mid \\varepsilon_G(u)\\in U\\}.$$\n\nIf every element of $F$ is a sum of exactly $n$ elements of $U$, must every element of $F[G]$ be a sum of exactly $n$ elements of $U_{\\varepsilon_G}$?",
+          "title": "Mináč–Nguyen–Tân Question 3.5 on sums of units in finite group algebras",
+          "value": "The question asks whether the same number of summands suffices in the coefficient field and in its group algebra when the augmentation of each unit must lie in $U$."
+        },
+        "zh": {
+          "statement": "设 $F$ 是满足 $|F|>2$ 的有限域，$G$ 是有限群，$U\\le F^\\times$ 是含有 $-1$ 的子群。固定整数 $n\\ge 2$。记 $\\varepsilon_G\\colon F[G]\\to F$ 为增广映射，即 $\\varepsilon_G(\\sum_{g\\in G}a_g g)=\\sum_{g\\in G}a_g$，并设\n\n$$U_{\\varepsilon_G}=\\{u\\in F[G]^\\times\\mid \\varepsilon_G(u)\\in U\\}.$$\n\n如果 $F$ 的每个元素都能写成恰好 $n$ 个 $U$ 中元素之和，那么 $F[G]$ 的每个元素是否都能写成恰好 $n$ 个 $U_{\\varepsilon_G}$ 中元素之和？",
+          "title": "有限群代数中的单位元之和（Mináč–Nguyen–Tân 问题 3.5）",
+          "value": "此问考察每个单位元的增广都须落在 $U$ 中时，系数域中的求和项数能否原样用于群代数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ján Mináč",
+          "Tung T. Nguyen",
+          "Nguyễn Duy Tân"
+        ],
+        "locator": "§3.2, Question 3.5, printed and PDF p. 13. Definition 3.1 and the subgroup convention are on p. 10. The paragraph immediately before Proposition 3.13 on p. 15 states that the question remains open for arbitrary finite groups.",
+        "path": "README.md",
+        "prior_credit": "Mináč, Nguyen, and Tân posed Question 3.5 and established special cases in results 3.7–3.13. TrureTuring’s fixed Lean declaration gives an affirmative answer for every finite group under the paper’s hypotheses.",
+        "revision": "e60625ca63ba1a63d922812d15298288e992fbe7",
+        "sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443"
+      },
+      "state": "preparing",
+      "target_digest": "08c0eca8a3a59b60f75f5a23ddc36b09d4d559cfdbab3e188101c2dada495151"
+    }
+  }
 }
