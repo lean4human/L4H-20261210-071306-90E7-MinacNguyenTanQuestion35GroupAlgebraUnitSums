@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group may be trivial, nonabelian, or have order divisible by the field characteristic. Characteristic two is allowed for larger fields.",
+      "clause": "domains",
+      "conclusion": "The conclusion concerns the group algebra of the same field and group selected at the start of the proposition.",
+      "definitions": "The finite field cardinality is Nat.card F. The Field, Group, and Finite instances supply the domain structures.",
+      "dependencies": "The paragraph introducing Question 3.5 supplies the domains. The frozen target uses the corresponding Mathlib structures.",
+      "hypotheses": "The strict inequality 2 < Nat.card F expresses |F| > 2 in the setup of section 3.2 of the source.",
+      "nonvacuity": "The field of order three with its full unit group and n equal to two is admissible. The trivial group is allowed.",
+      "quantifiers": "The universal binders select an arbitrary finite field and arbitrary finite group before the subgroup and length.",
+      "scope_and_credit": "The source authors pose the implication for arbitrary finite groups. Results 3.7 through 3.13 give special cases and reductions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic two minus one equals one, so the membership follows from the subgroup axioms there.",
+      "clause": "subgroup",
+      "conclusion": "The same U controls the allowed field summands and the augmentation of each group algebra summand.",
+      "definitions": "Subgroup Fˣ is a multiplicative subgroup of the field units. Units.val supplies the underlying field elements for addition.",
+      "dependencies": "The subgroup convention follows Definition 3.1. Mathlib supplies the subgroup structure and the unit value map.",
+      "hypotheses": "Membership of the unit (-1 : Fˣ) formalizes the convention stated after Definition 3.1 on page 10.",
+      "nonvacuity": "The full unit group of the field of order three contains minus one and gives a valid two-summand field premise.",
+      "quantifiers": "For each coefficient field the target quantifies over a subgroup U and receives a proof of membership of minus one.",
+      "scope_and_credit": "The authors of the source paper adopt the minus-one convention. The frozen proposition records it as an explicit hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This map and its subgroup are defined for both modular and coprime characteristic and for the trivial group.",
+      "clause": "augmentation",
+      "conclusion": "The conclusion uses the underlying values of the inverse-image subgroup. Each term is invertible and has its augmentation in U.",
+      "definitions": "The lift of the constant-one monoid map sends each basis vector to one. Subgroup comap along Units.map takes the inverse image on units.",
+      "dependencies": "The paragraph preceding Question 3.5 supplies these definitions. The frozen target uses Mathlib lift, unit map, and comap.",
+      "hypotheses": "An allowed summand has a unit witness in the original group algebra whose image under the augmentation belongs to U.",
+      "nonvacuity": "The identity unit of the group algebra maps to the identity in U, so the inverse-image subgroup contains a unit.",
+      "quantifiers": "For each F, G, and U, the target defines the augmentation and applies its unit map to every candidate algebra unit.",
+      "scope_and_credit": "The authors specify the augmentation restriction. The fixed TrureTuring theorem uses the same coefficient sum and unit inverse image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length n can equal two, the element being represented can equal zero, and the summands need not be distinct.",
+      "clause": "length",
+      "conclusion": "The representation in the algebra uses precisely the original number of terms, as required by Question 3.5 and Remark 3.6.",
+      "definitions": "Fin n has exactly n positions, the family can repeat values, and the predicate checks all positions for membership before summing them.",
+      "dependencies": "Definition 3.1 specifies exact length. Lean expresses it with the indexed function and the sum over all Fin n positions.",
+      "hypotheses": "The integer length in the manuscript corresponds to a natural number since n is at least two. The same parameter appears on both sides.",
+      "nonvacuity": "In the field of order three the sums 1 + (-1), (-1) + (-1), and 1 + 1 give zero, one, and minus one respectively.",
+      "quantifiers": "For the fixed n at least two, each element has an existentially quantified family of summands indexed by Fin n.",
+      "scope_and_credit": "The authors explicitly distinguish the original length n from their preliminary bound n times the group order in Remark 3.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposition covers finite abelian and nonabelian groups as well as both modular and coprime characteristic cases.",
+      "clause": "implication",
+      "conclusion": "The arrow concludes the exact n-sum property of F[G] with respect to the augmentation subgroup, in the direction asked in Question 3.5.",
+      "definitions": "Both sides use HasNSumProperty. The field and algebra summand sets are the respective images under the unit value map.",
+      "dependencies": "Question 3.5 supplies the implication. The target needs Mathlib, and the proof contribution cites the independently fixed upstream theorem.",
+      "hypotheses": "The arrow assumes the exact n-sum property of the coefficient field. Field cardinality, minus-one membership, and the length bound have preceding binders.",
+      "nonvacuity": "With the field of order three, its full unit group and n equal to two, the field premise holds and G still ranges over all finite groups.",
+      "quantifiers": "For all allowed F, G, U and n, the premise ranges over all field elements and the conclusion ranges over all algebra elements.",
+      "scope_and_credit": "Mináč, Nguyen, and Tân pose the problem and establish partial results. TrureTuring supplies a separate affirmative Lean theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "274ca7d6e3a8f9372fe23477fe3aa1b9ddcdc29d6b8fdd322a57229f548ce8bc",
+  "repository": "lean4human/L4H-20261210-071306-90E7-MinacNguyenTanQuestion35GroupAlgebraUnitSums",
+  "reviewer_operation": "site-review-RBpFyAQPuvdVUmWjFKqiLwVaG_5XzM__-MVTnostKY4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 3.1 and the convention following it fix exact length and the subgroup condition. Section 3.2 supplies the field and group parameters, augmentation, and the unit inverse image. Question 3.5 supplies the implication. Remark 3.6 confirms that the same original length is used in the conclusion. The five source and Lean fragments together cover these obligations.",
+  "source_digest": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443",
+  "target_id": "proposition"
+}

@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be a finite field with $|F|>2$, let $G$ be a finite group",
+      "id": "domains",
+      "lean_fragment": "∀ (F G : Type*) [Field F] [Group G] [Finite F] [Finite G]\n    (U : Subgroup Fˣ) (_ : (-1 : Fˣ) ∈ U)\n    (n : ℕ) (_ : 2 < Nat.card F) (_ : 2 ≤ n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U\\le F^\\times$ be a subgroup containing $-1$.",
+      "id": "subgroup",
+      "lean_fragment": "(U : Subgroup Fˣ) (_ : (-1 : Fˣ) ∈ U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\varepsilon_G\\colon F[G]\\to F$ for the augmentation, given by $\\varepsilon_G(\\sum_{g\\in G}a_g g)=\\sum_{g\\in G}a_g$, and put\n\n$$U_{\\varepsilon_G}=\\{u\\in F[G]^\\times\\mid \\varepsilon_G(u)\\in U\\}.$$",
+      "id": "augmentation",
+      "lean_fragment": "MonoidAlgebra.lift F F G (1 : G →* F)\n\n/-- The subgroup of units whose augmentations belong to U. -/\nnoncomputable def MinacNguyenTanQuestion35.augmentationUnitSubgroup\n    (F G : Type*) [Field F] [Group G] (U : Subgroup Fˣ) :\n    Subgroup (MonoidAlgebra F G)ˣ :=\n  U.comap (Units.map (MinacNguyenTanQuestion35.augmentation F G).toRingHom.toMonoidHom)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Summands may repeat.",
+      "id": "length",
+      "lean_fragment": "∀ r : R, ∃ a : Fin n → R, (∀ i, a i ∈ S) ∧ ∑ i, a i = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If every element of $F$ is a sum of exactly $n$ elements of $U$, must every element of $F[G]$ be a sum of exactly $n$ elements of $U_{\\varepsilon_G}$?",
+      "id": "implication",
+      "lean_fragment": "MinacNguyenTanQuestion35.HasNSumProperty (Units.val '' (U : Set Fˣ)) n →\n      MinacNguyenTanQuestion35.HasNSumProperty\n        (Units.val '' (MinacNguyenTanQuestion35.augmentationUnitSubgroup F G U :\n          Set (MonoidAlgebra F G)ˣ)) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e60625ca63ba1a63d922812d15298288e992fbe7",
+  "reading": {
+    "en": {
+      "contribution": "The formal target transfers the same exact number of summands from the coefficient field to the group algebra of every finite group, with a requirement on the augmentation of each summand.",
+      "credit": "Ján Mináč, Tung T. Nguyen, and Nguyễn Duy Tân pose Question 3.5 and give partial results in section 3.2. TrureTuring supplies the separately cited fixed Lean theorem.",
+      "motivation": "The paper studies exact-length additive generation by selected units. Group algebra augmentation supplies a natural restriction on the units.",
+      "statement": "Let $F$ be a finite field with $|F|>2$, let $G$ be a finite group, and let $U\\le F^\\times$ be a subgroup containing $-1$. Fix an integer $n\\ge 2$. Write $\\varepsilon_G\\colon F[G]\\to F$ for the augmentation, given by $\\varepsilon_G(\\sum_{g\\in G}a_g g)=\\sum_{g\\in G}a_g$, and put\n\n$$U_{\\varepsilon_G}=\\{u\\in F[G]^\\times\\mid \\varepsilon_G(u)\\in U\\}.$$\n\nIf every element of $F$ is a sum of exactly $n$ elements of $U$, must every element of $F[G]$ be a sum of exactly $n$ elements of $U_{\\varepsilon_G}$?",
+      "title": "Mináč–Nguyen–Tân Question 3.5 on sums of units in finite group algebras"
+    },
+    "zh": {
+      "contribution": "冻结命题表述有限域的恰好 n 项求和性质向任意有限群的群代数传递。每个群代数加数均为增广值落在指定子群内的可逆元。",
+      "credit": "Ján Mináč、Tung T. Nguyen 和 Nguyễn Duy Tân 提出论文问题 3.5，并在第 3.2 节给出部分结果。所引固定提交的完整 Lean 定理由 TrureTuring 提供。",
+      "motivation": "论文研究选定的可逆元能否以固定项数加法生成整个环。群代数的增广映射给出对各加数的自然限制。",
+      "statement": "设 $F$ 是满足 $|F|>2$ 的有限域，$G$ 是有限群，$U\\le F^\\times$ 是含有 $-1$ 的子群。固定整数 $n\\ge 2$。记 $\\varepsilon_G\\colon F[G]\\to F$ 为增广映射，即 $\\varepsilon_G(\\sum_{g\\in G}a_g g)=\\sum_{g\\in G}a_g$，并设\n\n$$U_{\\varepsilon_G}=\\{u\\in F[G]^\\times\\mid \\varepsilon_G(u)\\in U\\}.$$\n\n如果 $F$ 的每个元素都能写成恰好 $n$ 个 $U$ 中元素之和，那么 $F[G]$ 的每个元素是否都能写成恰好 $n$ 个 $U_{\\varepsilon_G}$ 中元素之和？",
+      "title": "有限群代数中的单位元之和（Mináč–Nguyen–Tân 问题 3.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071306-90E7-MinacNguyenTanQuestion35GroupAlgebraUnitSums",
+  "review_scope": {
+    "boundary_cases": "The target covers the trivial group, nonabelian groups, modular characteristic, two summands, repeated summands, and sums equal to zero.",
+    "correspondence": {
+      "conclusion": "Every element of the original group algebra F[G] is a sum of exactly n genuine units whose individual augmentations lie in U.",
+      "correspondence": "The target uses Fin n on both sides, the lift of the constant-one map for augmentation, and comap along Units.map for the subgroup.",
+      "definitions": "The exact n-sum property permits repetition. The augmentation sends each basis element to one and the inverse image of U is taken inside the group of units.",
+      "hypotheses": "The field is finite with more than two elements, the group is finite, U is a subgroup containing minus one, n is at least two, and the field has the exact n-sum property.",
+      "reviewer": "site-review-RBpFyAQPuvdVUmWjFKqiLwVaG_5XzM__-MVTnostKY4",
+      "scope": "Question 3.5 concerns arbitrary finite groups. Remark 3.6 gives an enlarged count, and results 3.7 through 3.13 give special cases and reductions.",
+      "source_statement": "arXiv:2607.00404v1, section 3.2, Question 3.5 on page 13, with Definition 3.1 and the subgroup convention on page 10."
+    },
+    "dependencies": "The target imports Mathlib and defines the problem-specific notions directly. The separately cited theorem is fixed at TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The target uses finite fields, finite groups, the native group algebra, natural numbers at least two and subgroups of multiplicative units.",
+    "nonvacuity": "Over the field of order three the full unit group has the two-sum property via 1 + (-1), (-1) + (-1), and 1 + 1. The trivial group is permitted.",
+    "preparer": "site-publication-e60625ca63ba1a63d922812d15298288e992fbe7",
+    "reviewer": "site-review-RBpFyAQPuvdVUmWjFKqiLwVaG_5XzM__-MVTnostKY4",
+    "source_sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443",
+    "target_digest": "08c0eca8a3a59b60f75f5a23ddc36b09d4d559cfdbab3e188101c2dada495151"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ján Mináč",
+      "Tung T. Nguyen",
+      "Nguyễn Duy Tân"
+    ],
+    "locator": "§3.2, Question 3.5, printed and PDF p. 13. Definition 3.1 and the subgroup convention are on p. 10. The paragraph immediately before Proposition 3.13 on p. 15 states that the question remains open for arbitrary finite groups.",
+    "path": "README.md",
+    "prior_credit": "Mináč, Nguyen, and Tân posed Question 3.5 and established special cases in results 3.7–3.13. TrureTuring’s fixed Lean declaration gives an affirmative answer for every finite group under the paper’s hypotheses.",
+    "revision": "e60625ca63ba1a63d922812d15298288e992fbe7",
+    "sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443"
+  },
+  "source_digest": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443",
+  "sources": {
+    "README.md": {
+      "sha256": "0983b7913a4be5ec37f6c205ede5e76b15620897ba6e8edfec5511bf83880443"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Every element is a sum of exactly n members of S, allowing repetition. -/\ndef MinacNguyenTanQuestion35.HasNSumProperty {R : Type*} [AddCommMonoid R]\n    (S : Set R) (n : ℕ) : Prop :=\n  ∀ r : R, ∃ a : Fin n → R, (∀ i, a i ∈ S) ∧ ∑ i, a i = r\n\n/-- The group algebra augmentation sends each group basis vector to one. -/\nnoncomputable def MinacNguyenTanQuestion35.augmentation (F G : Type*) [Field F] [Group G] :\n    MonoidAlgebra F G →ₐ[F] F :=\n  MonoidAlgebra.lift F F G (1 : G →* F)\n\n/-- The subgroup of units whose augmentations belong to U. -/\nnoncomputable def MinacNguyenTanQuestion35.augmentationUnitSubgroup\n    (F G : Type*) [Field F] [Group G] (U : Subgroup Fˣ) :\n    Subgroup (MonoidAlgebra F G)ˣ :=\n  U.comap (Units.map (MinacNguyenTanQuestion35.augmentation F G).toRingHom.toMonoidHom)\n\n/-- Mináč, Nguyen and Tân, Question 3.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F G : Type*) [Field F] [Group G] [Finite F] [Finite G]\n    (U : Subgroup Fˣ) (_ : (-1 : Fˣ) ∈ U)\n    (n : ℕ) (_ : 2 < Nat.card F) (_ : 2 ≤ n),\n    MinacNguyenTanQuestion35.HasNSumProperty (Units.val '' (U : Set Fˣ)) n →\n      MinacNguyenTanQuestion35.HasNSumProperty\n        (Units.val '' (MinacNguyenTanQuestion35.augmentationUnitSubgroup F G U :\n          Set (MonoidAlgebra F G)ˣ)) n\n",
+    "state": "preparing",
+    "target_digest": "08c0eca8a3a59b60f75f5a23ddc36b09d4d559cfdbab3e188101c2dada495151"
+  },
+  "target_id": "proposition"
+}
